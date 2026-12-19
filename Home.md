@@ -27,6 +27,7 @@ Miasma is an ambient conditions monitor for Mog, written in MicroPython for a [P
 - [[Project layout|Project-layout]]: every folder and module in the repository
 - [[Troubleshooting]]: symptoms and fixes
 - [[Editing the wiki|Editing-the-wiki]]: changing these pages, and what GitHub's wiki supports
+- [[Deferred work|Deferred-work]]: tech debt, open decisions, untested items and planned work, each with its source and status
 
 ## How this wiki is kept
 

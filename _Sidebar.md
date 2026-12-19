@@ -35,4 +35,5 @@
 - [[Project layout|Project-layout]]
 - [[Troubleshooting]]
 - [[Editing the wiki|Editing-the-wiki]]
+- [[Deferred work|Deferred-work]]
 - [Repository](https://github.com/synmux/miasma)

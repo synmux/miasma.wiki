@@ -34,4 +34,5 @@
 - [[Development]]
 - [[Project layout|Project-layout]]
 - [[Troubleshooting]]
+- [[Editing the wiki|Editing-the-wiki]]
 - [Repository](https://github.com/synmux/miasma)

@@ -26,9 +26,8 @@ Miasma is an ambient conditions monitor for Mog, written in MicroPython for a [P
 - [[Development]]: package managers, the device workflow, checks, and editor setup
 - [[Project layout|Project-layout]]: every folder and module in the repository
 - [[Troubleshooting]]: symptoms and fixes
+- [[Editing the wiki|Editing-the-wiki]]: changing these pages, and what GitHub's wiki supports
 
 ## How this wiki is kept
 
-The wiki is its own git repository, checked out as the `docs/` submodule of [synmux/miasma](https://github.com/synmux/miasma). Clone the main repository with `git clone --recurse-submodules`, or run `git submodule update --init` in a checkout that you already have. To change a page, commit in `docs/` and push to the wiki, then commit in the main repository to move the submodule to the new wiki commit. The wiki's branch stays `master` because GitHub serves a wiki only from `master` and has no setting to change it. The main repository's `AGENTS.md` holds the rules for AI coding agents, and each change to it also lands, as prose, in the README or in this wiki.
-
-A page's filename is its title, with hyphens for spaces, so `Screens-and-navigation.md` is the page "Screens and navigation". GitHub shows the title from the filename, so a page starts with its first section and no title of its own. Pages link to each other with relative links such as `[A stuck bus](The-I2C-bus#a-stuck-bus)`. Home, the sidebar in `_Sidebar.md`, and the footer in `_Footer.md` use wiki links such as `[[The I2C bus|The-I2C-bus]]` instead, because GitHub serves Home at two addresses and a relative link breaks at one of them. A link to a file in the main repository uses its full address on github.com.
+The wiki is the `docs/` submodule of [synmux/miasma](https://github.com/synmux/miasma), served from its `master` branch. [[Editing the wiki|Editing-the-wiki]] covers how to change a page, the file names, the link and image syntax, and what GitHub's wiki can and cannot do. The main repository's `AGENTS.md` holds the rules for AI coding agents, and each change to it also lands, as prose, in the README or in this wiki.

@@ -114,6 +114,19 @@ Before a commit that changes what Miasma does through `src/`, the change gets on
 
 `host/` holds the scripts that run on this computer instead of the Presto. `host/presto_port.py` holds `AUTO_PORT`, `BAUD_RATE`, the `Port` protocol, `PortNotFoundError`, `choose_port(requested, ports)`, and `list_ports()`, which every host script that opens the port uses. They pick the first USB serial device, unless `--port` names one. `mpremote connect auto` tries the ports in the same order, but skips one that another program holds, and these scripts do not: `just set-clock` and `just screenshot` fail on the held port, and `just logger` waits for it. `host/pyrightconfig.json` checks them against the CPython and the packages in `.venv`, and their tests use the standard library's `unittest`, so they need nothing beyond `just setup`. ruff lets them import `typing`, because CPython has it.
 
+## Commit and push
+
+The wiki in `docs/` is a repository of its own, so a change to the code and the wiki takes two commits and two pushes, in a set order. `just commit` and `just push` do both in that order. `host/commit_and_push.py` holds them, and `host/test_commit_and_push.py` runs them against throwaway repositories.
+
+| Recipe                                       | What it does                                                                                                                                                                                                                                                                             |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `just commit "<message>" ["<wiki message>"]` | Stages every change in the wiki and in the code, as `.gitignore` allows. Runs `just check` first when the code changed, and commits nothing if it fails. Commits the wiki on `master`, with the wiki message or else the same message, then commits the code with the wiki's new commit. |
+| `just push`                                  | Checks that the wiki commit that the code records is on the wiki's `master`, pushes the wiki, then pushes the code's branch. A rejected wiki push stops it before the code.                                                                                                              |
+
+`just commit` refuses `src/secrets.py`, anything in `backups/` but an encrypted `*.tar.zst.age`, anything in `screenshots/`, and `.env` files, even where `.gitignore` lets one through. When the wiki is on no branch but at the same commit as `master`, as after `git submodule update`, it moves the wiki onto `master` with the change. Otherwise, it refuses. It takes every change in both repositories, so commit by hand when only some of them belong together. A message can run over several lines, and quotes in it come through unchanged.
+
+A wiki push fails when the wiki on GitHub holds an edit made there that this checkout lacks. Run `git -C docs pull --rebase origin master`, then `just commit` and `just push` again.
+
 ## Type checking and editor setup
 
 ### How imports resolve

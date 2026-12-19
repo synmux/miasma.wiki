@@ -83,6 +83,7 @@
 ├── tools/
 │   └── describe_modules.py    # runs on the Presto to generate stubs/device
 ├── host/                      # scripts that run on this computer under CPython, never on the Presto
+│   ├── commit_and_push.py     # commits and pushes the code and the docs/ wiki together (`just commit`, `just push`)
 │   ├── presto_port.py         # picks the first USB serial port in mpremote's order, without opening it
 │   ├── screenshot.py          # saves a PNG of the Presto's display (`just screenshot`)
 │   ├── serial_logger.py       # copies the serial console to logs/ with timestamps (`just logger`)

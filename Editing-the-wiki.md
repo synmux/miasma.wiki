@@ -10,16 +10,17 @@ This wiki is a git repository of its own, `synmux/miasma.wiki`, and the main rep
 
 ## Change a page
 
-To change a page from a checkout, follow these steps in order:
+To change a page from a checkout, follow these steps:
 
-1. Run `git -C docs switch master` because `git submodule update` leaves the submodule on no branch.
-2. Edit the pages and run prettier on each one that changed.
-3. Commit in `docs/`, and push the wiki.
-4. Commit in the main repository, which records the wiki's new commit as the submodule's pointer, and push that.
+1. Edit the pages and run prettier on each one that changed.
+2. Run `just commit "<message>"`. It commits the wiki on `master`, then commits the main repository with the wiki's new commit as the submodule's pointer. `just commit "<message>" "<wiki message>"` gives the wiki a message of its own.
+3. Run `just push`, which pushes the wiki first and the main repository second.
+
+`just commit` takes every change in both repositories, so commit by hand when only some of them belong together. By hand, run `git -C docs switch master` first because `git submodule update` leaves the submodule on no branch. Then commit in `docs/`, push the wiki, and commit and push the main repository. [Commit and push](Development#commit-and-push) describes the two recipes.
 
 Push the wiki first. Until it is pushed, the main repository's pointer names a commit that nobody else can fetch.
 
-Prefer a checkout, which runs prettier and keeps the main repository in step. GitHub's own editor suits a one-line fix, and its Edit and New Page buttons appear to people who can edit. Save Page commits straight to `master`, with the text in "Edit message" as the commit message. The main repository's pointer then names an older commit, so pull in `docs/` and commit the new pointer when you next work there.
+Prefer a checkout, where you can run prettier and keep the main repository in step. GitHub's own editor suits a one-line fix, and its Edit and New Page buttons appear to people who can edit. Save Page commits straight to `master`, with the text in "Edit message" as the commit message. The main repository's pointer then names an older commit, so pull in `docs/` and commit the new pointer when you next work there.
 
 Every save is a commit. The revision link at the top of a page opens its history, at `/wiki/<Page>/_history`, which shows who changed it, the commit message, and when. From there you can view an old version, compare two revisions, and revert a change if you can edit the wiki.
 
